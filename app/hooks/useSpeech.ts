@@ -26,9 +26,7 @@ export function useSpeech(language: Language) {
   const startRecording = useCallback(async (onResult: (text: string) => void, onError: () => void) => {
     if (typeof window === 'undefined') return
 
-    const SpeechRecognition =
-      (window as unknown as { SpeechRecognition?: typeof window.SpeechRecognition; webkitSpeechRecognition?: typeof window.SpeechRecognition }).SpeechRecognition ||
-      (window as unknown as { SpeechRecognition?: typeof window.SpeechRecognition; webkitSpeechRecognition?: typeof window.SpeechRecognition }).webkitSpeechRecognition
+    const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition
 
     if (!SpeechRecognition) {
       onError()
@@ -42,7 +40,7 @@ export function useSpeech(language: Language) {
       recognition.continuous = false
       recognition.interimResults = false
 
-      recognition.onresult = (e: SpeechRecognitionEvent) => {
+      recognition.onresult = (e: any) => {
         const transcript = e.results[0][0].transcript
         onResult(transcript)
         setIsRecording(false)
